@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mango Jack paid social for review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: IVY agency review page, calm and practical, the client's work is the hero
+   IDEA: a client proof sheet: each ad shown live in a phone, notes and sign-off beside it
+   PICTURE: Instagram feed and Story mock-ups carrying the real Mango Jack creative
+   COLOUR and TYPE: IVY Blue Ivy #230F8C bar and accents, Chalkboard ink, Ivory White ground; Cal Sans headings, Montserrat body
+   LAYOUT: IVY bar, intro with how-to and tally, one row per ad (phone left, copy and approval right), approvals summary */
+:root{color-scheme:light;--ivy:#230F8C;--bg:#F5F5F5;--paper:#fff;--ink:#191919;--soft:#5E5E66;--line:#DEDCE6;--ok:#1F6B3A;--ok-bg:#E3F1E7;--ph:#EFEEF3;--ph-line:#B9B5CC}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Montserrat",Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ivy);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.bar{position:sticky;top:0;z-index:20;background:var(--ivy);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:58px;flex-wrap:wrap}
+.mark{width:62px;height:auto;flex:none}
+.bar .t{font-weight:700;font-size:13px;opacity:.85;margin-right:auto}
+.jump{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px;overflow-x:auto}
+.jump a{color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.jump a:hover{background:rgba(255,255,255,.18)}
+.hero{padding:44px 0 26px}
+h1,h2{font-family:"Cal Sans","Montserrat",Arial,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:18ch;margin-bottom:14px}
+h2{font-size:clamp(26px,3.4vw,36px)}
+.hero p{max-width:64ch;color:var(--soft);font-size:16px;margin:0 0 10px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;max-width:900px}
+.howto div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px}
+.howto b{display:block;margin-bottom:2px}
+.tally{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--paper);border:1px solid var(--line)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--ph-line)}
+.pill.ok i{background:var(--ok)}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.sec{padding:34px 0 8px;border-top:1px solid var(--line)}
+.sec>p{color:var(--soft);margin:8px 0 6px;max-width:64ch}
+.ad{display:grid;grid-template-columns:340px minmax(0,1fr);gap:40px;padding:34px 0;border-top:1px solid var(--line)}
+.ad:first-of-type{border-top:0}
+/* phone */
+.phone{width:340px;max-width:100%;aspect-ratio:9/19;background:#111;border-radius:52px;padding:12px;box-shadow:0 0 0 2px #3a3a3a,0 24px 50px -20px rgba(20,10,60,.45);position:relative;align-self:start}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:28px;background:#000;border-radius:20px;z-index:3}
+.screen{background:#fff;color:#111;border-radius:40px;height:100%;overflow:hidden;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:17px 28px 4px;font-size:12px;font-weight:700;height:48px;flex:none}
+.sbar .ic{display:flex;gap:4px;align-items:center}.sbar .ic i{display:block;background:#111;border-radius:2px}
+.igtop{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px;flex:none}
+.igtop b{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.igtop svg{width:20px;height:20px}
+.feedscroll{flex:1;overflow-y:auto;scrollbar-width:none}.feedscroll::-webkit-scrollbar{display:none}
+.ph{display:flex;align-items:center;gap:9px;padding:8px 12px}
+.ph img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px #e3e3e3}
+.ph b{display:block;font-size:12.5px;line-height:1.2}
+.ph span{font-size:11px;color:#6b6b6b}
+.ph .more{margin-left:auto;font-weight:700;letter-spacing:1px}
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+.count{transition:opacity .3s;position:absolute;top:9px;right:9px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center}
+.arrow.prev{left:8px}.arrow.next{right:8px}
+.arrow[disabled]{opacity:0;pointer-events:none}
+.cta{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-size:12.5px;font-weight:600;color:#fff;background:#1f2a44;transition:background .2s}
+.icons{display:flex;align-items:center;gap:14px;padding:9px 12px 4px}
+.icons svg{width:22px;height:22px}
+.icons .bm{margin-left:auto}
+.dots{display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%);margin-top:7px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}.dots i.on{background:#3897f0}
+.icrow{position:relative}
+.cap{padding:2px 12px 14px;font-size:12.5px;line-height:1.45}
+.cap b{font-weight:700}
+.cap .m{color:#8a8a8a}
+.next-post{padding:8px 12px;display:flex;gap:9px;align-items:center;border-top:1px solid #efefef}
+.next-post i{width:32px;height:32px;border-radius:50%;background:#eee}
+.next-post span{height:10px;width:110px;background:#eee;border-radius:4px}
+.ghostimg{aspect-ratio:4/5;background:#f2f2f2}
+.homebar{height:22px;display:grid;place-items:center;flex:none}.homebar i{width:110px;height:4px;border-radius:4px;background:#111}
+/* story */
+.story{position:relative;flex:1;background:#f5f5f5;overflow:hidden}
+.story video{width:100%;height:100%;object-fit:cover;object-position:center}
+.story .prog{position:absolute;top:8px;left:10px;right:10px;height:2px;background:rgba(0,0,0,.15);border-radius:2px;overflow:hidden}
+.story .prog i{display:block;height:100%;width:0;background:#191919}
+.story .sh{position:absolute;top:16px;left:10px;display:flex;align-items:center;gap:7px;font-size:12px;color:#191919}
+.story .sh img{width:26px;height:26px;border-radius:50%}
+.story .sh span{color:#6b6b6b}
+.story .up{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fff;color:#111;font-weight:700;font-size:12.5px;padding:8px 18px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);white-space:nowrap}
+.ph-story{display:grid;place-items:center;padding:22px;background:#EFEEF3}
+.phbox{border:2px dashed #B9B5CC;border-radius:16px;height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px;color:#5E5E66;font-family:"Montserrat",Arial,sans-serif}
+.phbox svg{width:40px;height:40px;opacity:.6}
+.phbox b{color:#191919;font-size:15px}
+.phbox span{font-size:13px;max-width:24ch}
+.sound{position:absolute;top:50px;right:10px;border:0;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:5px 10px;cursor:pointer}
+/* placements */
+.plc{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin:2px 0 16px}
+.plc button{border:0;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer;min-height:38px}
+.plc button+button{border-left:1.5px solid var(--ink)}
+.plc button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ad[data-fmt="1x1"] .track img{aspect-ratio:1/1}
+.sview{display:none}
+.ad[data-fmt="9x16"] .igtop,.ad[data-fmt="9x16"] .feedscroll{display:none}
+.ad[data-fmt="9x16"] .sview{display:block}
+.sview .simg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sview::before{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,0));z-index:1;pointer-events:none}
+.sview .segs{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:3px;z-index:2}
+.sview .segs i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.45)}
+.sview .segs i.on{background:#fff}
+.sview .sh{z-index:2;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}.sview .sh span{color:rgba(255,255,255,.85)}
+.sview .arrow{z-index:2}
+.sview .up{z-index:2}
+.dlgrp{padding:10px 0;border-top:1px solid var(--line)}.dlgrp:first-of-type{border-top:0;padding-top:2px}
+.dlgrp .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font-size:13px;font-weight:700}
+.dlgrp .gh span{font-weight:600;color:var(--soft);font-size:12px}
+.dlc.r1x1 img{height:64px}.dlc.r9x16 img{width:45px;height:80px}
+/* copy side */
+.when{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.when b{font-family:"Cal Sans","Montserrat",Arial,sans-serif;font-weight:600;font-size:30px;line-height:1}
+.when span{font-size:14px;font-weight:600;color:var(--soft)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 18px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#E7E4F4;color:var(--ivy)}
+.tag.o{background:transparent;border:1px solid var(--line);color:var(--soft)}
+.prods{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;max-width:640px}
+.prods li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;font-size:14px}
+.prods img{width:52px;height:52px;object-fit:cover;object-position:center 45%;border-radius:8px;background:#ececec}
+.prods em{font-style:normal;color:var(--soft);font-size:12.5px;display:block}
+.prods .pr{font-weight:700;white-space:nowrap}
+.prods .flag{font-size:11px;font-weight:700;color:#8A4B00;background:#FCEFD9;padding:2px 8px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.block{margin-bottom:18px;max-width:640px}
+.block h4{font-size:13px;font-weight:800;margin:0 0 7px}
+.ta{width:100%;min-height:110px;resize:vertical;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:13px 15px;line-height:1.6;font-size:16px;display:block}
+.ta.one{min-height:0;height:48px;resize:none}
+.ta.note{min-height:64px;font-size:15px}
+.ta:focus{border-color:var(--ivy);outline:none;box-shadow:0 0 0 3px rgba(35,15,140,.18)}
+.meta{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--soft);margin-top:6px}
+.meta .ed{color:var(--ivy);font-weight:700}
+.meta .cp{margin-left:auto;text-decoration:none;font-weight:700;color:var(--ivy);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.meta .cp:hover{border-color:var(--ivy)}
+.meta button{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:12px;padding:0}
+.meta .cnt{margin-left:auto}
+.approve{display:flex;align-items:center;gap:12px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;max-width:640px;cursor:pointer;margin-bottom:14px}
+.approve.on{background:var(--ok-bg);border-color:rgba(31,107,58,.45)}
+.approve input{appearance:none;width:24px;height:24px;border:2px solid var(--ph-line);border-radius:6px;background:#fff;display:grid;place-items:center;margin:0;cursor:pointer;flex:none}
+.approve input:checked{background:var(--ok);border-color:var(--ok)}
+.approve input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.approve .lbl{font-weight:800;font-size:15px}
+.approve.on .lbl{color:var(--ok)}
+dialog{border:0;border-radius:18px;padding:0;max-width:680px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(10,8,30,.55)}
+dialog .in{padding:24px}
+dialog h3{margin:0 0 6px;font-size:20px;font-weight:800}
+dialog p{margin:0 0 12px;color:var(--soft);font-size:14px}
+dialog textarea{width:100%;height:320px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;background:var(--bg)}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;align-items:center}
+dialog .msg{margin-right:auto;font-size:13px;color:var(--ok);font-weight:700}
+/* downloads */
+.dls{margin:0 0 20px;max-width:640px}
+.dls h4{font-size:13px;font-weight:800;margin:0 0 8px}
+.dlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dlc{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);font-size:12px;font-weight:700;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:5px 5px 6px;width:76px}
+.dlc img{width:64px;height:80px;object-fit:cover;border-radius:6px;background:#ececec}
+.dlc:hover{border-color:var(--ivy);color:var(--ivy)}
+.stamp{font-size:13px;font-weight:600;color:var(--soft);margin:-6px 0 14px}
+.dlbtn{cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13px;color:var(--ink);background:var(--paper);min-height:40px}
+.dlbtn:hover{background:var(--ink);color:#fff}
+.dlbtn svg{width:15px;height:15px}
+.dlbtn.solid{background:var(--ink);color:#fff}.dlbtn.solid:hover{background:var(--ivy);border-color:var(--ivy)}
+.dlmeta{font-size:12px;color:var(--soft);margin-top:6px}
+footer{padding:40px 0 60px;color:var(--soft);font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+@media (max-width:860px){.ad{grid-template-columns:1fr;gap:22px}.phone{margin:0 auto}.howto{grid-template-columns:1fr}.bar .t{display:none}}
+@media (max-width:520px){.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <img class="mark" src="img/ivy-white.png" alt="IVY PR" width="62" height="29">
+    <span class="t">Mango Jack paid social for review</span>
+    <nav class="jump" aria-label="Jump to">
+      <a href="#look-one">Carousel 1</a><a href="#look-two">Carousel 2</a><a href="#look-three">Carousel 3</a><a href="#category">Carousels 4 to 6</a><a href="#stories">Stories and Reels</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Launch collection paid social, ready for your review</h1>
+    <p class="stamp">Updated Monday 30 November 2026, 3:05 pm AEST</p>
+    <p>Six paid Instagram carousels: three looks pairing a tee, cord short and cap, plus three category carousels for headwear, cord shorts and the fish species tees. There is also a 9:16 Stories and Reels video for the Fish Species Collection. Each ad is shown the way it will appear in the feed, with the copy beside it.</p>
+    <div class="howto">
+      <div><b>Swipe the ads</b>Use the arrows or swipe inside each phone to move through the carousel, the same way it works on Instagram.</div>
+      <div><b>Edit the copy</b>Click into the caption or headline and type. Your wording replaces ours, and you can reset to the original at any time.</div>
+      <div><b>Approve or comment</b>Tick Approved under each ad, or leave a note for anything you'd like changed, then copy the summary to us. Every card can be previewed and downloaded in 4:5, 1:1 and 9:16, and the video at full size.</div>
+    </div>
+    <div class="tally">
+      <span class="pill ok"><i></i><span id="tOk">0</span> approved</span>
+      <span class="pill"><i></i><span id="tPend">7</span> to review</span>
+      <button class="btn" id="sumBtn" type="button">Copy review summary</button>
+      <button class="dlbtn" type="button" data-zip="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download all assets (.zip, 22 MB)</button>
+      <button class="dlbtn" type="button" data-zip="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download web files (.zip, 28 MB)</button>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="feed-h">
+    <h2 id="feed-h">In the feed</h2>
+    <p>Paid carousels run as Sponsored posts with a Shop now button that links to each product. Prices are from the Mango Jack store.</p>
+    <div id="ads"></div>
+  </section>
+
+  <section class="sec" id="category" aria-labelledby="cat-h">
+    <h2 id="cat-h">New: category carousels</h2>
+    <p>Three more carousels from your feedback. All headwear with in-situ shots and every colour, all cord shorts on a male model, and all three fish species tees.</p>
+    <div id="ads2"></div>
+  </section>
+
+  <section class="sec" id="stories" aria-labelledby="st-h">
+    <h2 id="st-h">Stories and Reels</h2>
+    <p>A full-screen 9:16 video for Stories and Reels. The three fish species tees go in and out of a Mango Jack bag, cut to the music. Tap Sound on to hear it.</p>
+    <div id="story"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Prepared by IVY for Mango Jack. Creative uses the launch collection campaign photography and flatlays. Draft for review, not yet live. Updated Monday 30 November 2026, 3:05 pm AEST.</div></footer>
+
+<dialog id="dlg"><div class="in">
+  <h3>Review summary</h3>
+  <p>Copy this and paste it into an email to the IVY team. It lists every approval, note and copy change.</p>
+  <textarea id="dlgText" readonly></textarea>
+  <div class="row"><span class="msg" id="dlgMsg" aria-live="polite"></span><button class="btn ghost" id="dlgClose" type="button">Close</button><button class="btn" id="dlgCopy" type="button">Copy to clipboard</button></div>
+</div></dialog>
+
+<script>
+{
+const ADS=[
+ {id:'look-one',n:1,name:'Carousel 1',hero:'Sand Whiting sunset fishing shot',cta:'#c9a66b',
+  imgs:['img/c1-01.jpg','img/c1-02.jpg','img/c1-03.jpg','img/c1-04.jpg'],
+  prods:[['Sand Whiting Ghost Tee','Beige','$54.99'],['Broadwater Cord Short','Navy','$79.99'],['Dad Cap','Beige','$49.99']],
+  cap:'Long days on the sand flats. The Sand Whiting Tee, Broadwater Cord Short in Navy and the Dad Cap in Beige, three pieces from our launch collection. Swipe to shop the look.',
+  head:'Capsule Launch Collection',head2:'High Performance Saltwater Gear - for a Life Well Fished'},
+ {id:'look-two',n:2,name:'Carousel 2',hero:'Mangrove Jack Tee on the ute door',cta:'#1f2a44',
+  imgs:['img/c2-01.jpg','img/c2-02.jpg','img/c2-03.jpg','img/c2-04.jpg'],
+  prods:[['Mangrove Jack Tee','White','Price to come'],['Broadwater Cord Short','Salmon','$79.99'],['Dad Cap','Navy','$49.99','Sold out in store']],
+  cap:'Built for the estuary and everything after it. The Mangrove Jack Tee, Broadwater Cord Short in Salmon and the Dad Cap in Navy. Swipe to shop the look.',
+  head:'Capsule Launch Collection',head2:'High Performance Saltwater Gear - for a Life Well Fished'},
+ {id:'look-three',n:3,name:'Carousel 3',hero:'Murray Cod Tee hanging in the coastal scrub',cta:'#5b93e2',
+  imgs:['img/c3-01.jpg','img/c3-02.jpg','img/c3-03.jpg','img/c3-04.jpg'],
+  prods:[['Murray Cod Fresh Tee','Cream','$54.99','Sold out in store'],['Broadwater Cord Short','Navy','$79.99'],['Dad Cap','Sky Blue','$49.99']],
+  cap:'A nod to the heavyweight champion of the fresh. The Murray Cod Tee, Broadwater Cord Short in Navy and the Dad Cap in Sky Blue. Swipe to shop the look.',
+  head:'Capsule Launch Collection',head2:'High Performance Saltwater Gear - for a Life Well Fished'},
+ {id:'headwear',n:4,grp:2,name:'Carousel 4',sub:'All headwear',hero:'Dad Cap on driftwood',cta:'#1f2a44',
+  imgs:['img/c4-01.jpg','img/c4-02.jpg','img/c4-03.jpg','img/c4-04.jpg','img/c4-05.jpg'],pimg:[1,3,4],
+  prods:[['Dad Cap','Beige','$49.99'],['Dad Cap','Sky Blue','$49.99'],['Dad Cap','Navy','$49.99','Sold out in store']],
+  cap:'Three colours, one easy cap. The Mango Jack Dad Cap in Beige, Sky Blue and Navy, made for sun, salt and the drive home. Swipe to pick yours.',
+  head:'The Dad Cap · Three Colours',head2:'High Performance Saltwater Gear - for a Life Well Fished'},
+ {id:'cord-shorts',n:5,grp:2,name:'Carousel 5',sub:'All cord shorts',hero:'Navy cord detail on the riverbank',cta:'#1f2a44',
+  imgs:['img/c5-01.jpg','img/c5-02.jpg','img/c5-03.jpg','img/c5-04.jpg','img/c5-05.jpg','img/c5-06.jpg','img/c5-07.jpg'],pimg:[1,3,5],
+  prods:[['Broadwater Cord Short','Beige','$79.99'],['Broadwater Cord Short','Navy','$79.99'],['Broadwater Cord Short','Salmon','$79.99']],
+  cap:'Saltwater to sofa. The Broadwater Cord Short in Beige, Navy and Salmon, soft cord with an easy elastic waist. Swipe to see all three on.',
+  head:'Broadwater Cord Short · Three Colours',head2:'High Performance Saltwater Gear - for a Life Well Fished'},
+ {id:'species-tees',n:6,grp:2,name:'Carousel 6',sub:'All fish species tees',hero:'Three fish species tees on the line',cta:'#c9a66b',
+  imgs:['img/c6-01.jpg','img/c6-02.jpg','img/c6-03.jpg','img/c6-04.jpg','img/c6-05.jpg','img/c6-06.jpg','img/c6-07.jpg'],pimg:[2,4,6],
+  prods:[['Sand Whiting Ghost Tee','Beige','$54.99'],['Mangrove Jack Tee','White','Price to come'],['Murray Cod Fresh Tee','Cream','$54.99','Sold out in store']],
+  cap:'Three fish, three tees. Sand Whiting, Mangrove Jack and Murray Cod: the Fish Species Collection, unisex and made for a life well fished. Swipe to meet the line-up.',
+  head:'Fish Species Collection · Unisex',head2:'High Performance Saltwater Gear - for a Life Well Fished'}
+];
+const STORY={id:'stories',name:'Stories and Reels',cap:'Mangrove Jack, Murray Cod and Sand Whiting. The Fish Species Collection, unisex tees from our launch collection. Tap to shop.',head:'Fish Species Collection · Unisex',head2:'High Performance Saltwater Gear - for a Life Well Fished'};
+const FMTS=[['45','Feed','4:5','1080 × 1350','Instagram and Facebook feed'],['1x1','Square','1:1','1080 × 1080','Feed and right column'],['9x16','Stories','9:16','1080 × 1920','Stories and Reels placements']];
+const fimg=(a,k,f)=>f==='45'?a.imgs[k-1]:a.imgs[k-1].replace('.jpg',`-${f}.jpg`);
+const ffile=(a,k,f)=>`Mango-Jack-Carousel-${a.n}-0${k}${f==='45'?'':'-'+f}.jpg`;
+const DLI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const ALL=[...ADS,STORY];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={};try{st=JSON.parse(localStorage.getItem('mj-paid-review')||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem('mj-paid-review',JSON.stringify(st))}catch(e){}};
+const S=id=>st[id]||(st[id]={});
+const sbar='<div class="sbar"><span>9:41</span><span class="ic"><i style="width:15px;height:9px"></i><i style="width:13px;height:9px;border-radius:50%"></i><i style="width:22px;height:10px;border-radius:3px"></i></span></div>';
+const ico={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2 0 3.6 1.2 4.6 2.8C12 6.2 13.6 5 15.6 5 19 5 20.7 8.4 19.2 11.4 17 15.6 12 20 12 20z"/></svg>',
+ com:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2c2.5 1.5 4 4.2 4 7.2zM20.5 11.5 21 20l-4.4-2.4"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg>',
+ bm:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>'};
+const fields=a=>{const s=S(a.id);return `
+  <div class="block"><h4>Caption</h4><textarea class="ta" data-id="${a.id}" data-k="cap" aria-label="Caption for ${esc(a.name)}">${esc(s.cap??a.cap)}</textarea>
+   <div class="meta"><span class="ed" data-ed="${a.id}-cap"></span><button type="button" data-reset="${a.id}" data-k="cap">Reset to original</button><span class="cnt" data-cnt="${a.id}"></span><button type="button" class="cp" data-copy="${a.id}" data-k="cap">Copy</button></div></div>
+  <div class="block"><h4>Headline</h4><textarea class="ta one" data-id="${a.id}" data-k="head" aria-label="Headline for ${esc(a.name)}">${esc(s.head??a.head)}</textarea>
+   <div class="meta"><span class="ed" data-ed="${a.id}-head"></span><button type="button" data-reset="${a.id}" data-k="head">Reset to original</button><button type="button" class="cp" data-copy="${a.id}" data-k="head">Copy</button></div></div>
+  <div class="block"><h4>Additional headline</h4><textarea class="ta one" data-id="${a.id}" data-k="head2" aria-label="Additional headline for ${esc(a.name)}">${esc(s.head2??a.head2)}</textarea>
+   <div class="meta"><span class="ed" data-ed="${a.id}-head2"></span><button type="button" data-reset="${a.id}" data-k="head2">Reset to original</button><button type="button" class="cp" data-copy="${a.id}" data-k="head2">Copy</button></div></div>
+  <label class="approve${s.ok?' on':''}"><input type="checkbox" data-ok="${a.id}"${s.ok?' checked':''}><span class="lbl">Approved</span></label>
+  <div class="block"><h4>Comments or changes</h4><textarea class="ta note" data-id="${a.id}" data-k="note" placeholder="Anything you'd like changed on this ad" aria-label="Comments for ${esc(a.name)}">${esc(s.note||'')}</textarea></div>`};
+const tpl=(a,n)=>`
+ <article class="ad" id="${a.id}">
+  <div class="phone"><div class="screen">${sbar}
+   <div class="igtop"><b>Instagram</b>${ico.heart}</div>
+   <div class="feedscroll">
+    <div class="ph"><img src="img/avatar.jpg" alt=""><div><b>mangojack_au</b><span>Sponsored</span></div><span class="more">···</span></div>
+    <div class="car"><div class="track" tabindex="0" aria-label="${esc(a.name)} carousel">${a.imgs.map((s,i)=>`<img src="${s}" alt="${esc(a.name)} slide ${i+1}" loading="${n?'lazy':'eager'}">`).join('')}</div>
+     <span class="count">1/${a.imgs.length}</span><button class="arrow prev" type="button" aria-label="Previous slide" disabled>‹</button><button class="arrow next" type="button" aria-label="Next slide">›</button></div>
+    <div class="cta" style="background:${a.cta}"><span>Shop now</span><span aria-hidden="true">›</span></div>
+    <div class="icrow"><div class="icons">${ico.heart}${ico.com}${ico.send}<span class="dots">${a.imgs.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span><span class="bm">${ico.bm}</span></div></div>
+    <div class="cap"><b>mangojack_au</b> <span data-live="${a.id}"></span></div>
+    <div class="next-post"><i></i><span></span></div><div class="ghostimg"></div>
+   </div>
+   <div class="story sview" aria-label="${esc(a.name)} as a Story">
+    <img class="simg" src="${fimg(a,1,'9x16')}" alt="${esc(a.name)} story card 1">
+    <div class="segs">${a.imgs.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
+    <div class="sh"><img src="img/avatar.jpg" alt=""><b>mangojack_au</b><span>Sponsored</span></div>
+    <button class="arrow prev" type="button" aria-label="Previous card" disabled>‹</button><button class="arrow next" type="button" aria-label="Next card">›</button>
+    <span class="up">Shop now</span></div>
+   <div class="homebar"><i></i></div></div></div>
+  <div>
+   <div class="when"><b>${esc(a.name)}</b><span>${a.sub?esc(a.sub)+', ':'Paid carousel, '}${a.imgs.length} cards, in 3 sizes</span></div>
+   <div class="plc" role="group" aria-label="Preview placement">${FMTS.map((f,i)=>`<button type="button" data-fmt="${f[0]}" aria-pressed="${i?'false':'true'}">${f[1]} ${f[2]}</button>`).join('')}</div>
+   <div class="tags"><span class="tag">Feed</span><span class="tag">Stories</span><span class="tag o">Hero: ${esc(a.hero)}</span><span class="tag o">CTA: Shop now</span></div>
+   <ul class="prods">${a.prods.map((p,i)=>`<li><img src="${a.imgs[a.pimg?a.pimg[i]:i+1]}" alt=""><span>${esc(p[0])}<em>${esc(p[1])}</em></span><span class="pr">${esc(p[2])}${p[3]?`<span class="flag">${esc(p[3])}</span>`:''}</span></li>`).join('')}</ul>
+   <div class="dls"><h4>Download</h4>
+    ${FMTS.map(f=>`<div class="dlgrp"><div class="gh">${f[1]} ${f[2]} <span>${f[3]} · ${f[4]}</span></div>
+    <div class="dlrow">${a.imgs.map((_,j)=>j+1).map(k=>`<a class="dlc r${f[0]}" href="dl/${ffile(a,k,f[0])}" data-file="${ffile(a,k,f[0])}" download aria-label="Download ${esc(a.name)} card ${k}, ${f[2]}"><img src="${fimg(a,k,f[0])}" alt="" loading="lazy">Card ${k}</a>`).join('')}
+     <button class="dlbtn" type="button" data-zip="${a.n}:${f[0]}">${DLI} All ${a.imgs.length} (.zip)</button></div></div>`).join('')}
+    <div class="dlrow" style="margin-top:6px"><button class="dlbtn solid" type="button" data-zip="${a.n}:all">${DLI} All ${a.imgs.length*3} files, every size (.zip)</button></div>
+    <div class="dlmeta">JPG files named by size, ready to upload to Meta Ads Manager.</div></div>
+   ${fields(a)}
+  </div></article>`;
+document.getElementById('ads').innerHTML=ADS.filter(a=>!a.grp).map(tpl).join('');
+document.getElementById('ads2').innerHTML=ADS.filter(a=>a.grp===2).map(tpl).join('');
+document.getElementById('story').innerHTML=`
+ <article class="ad">
+  <div class="phone"><div class="screen">${sbar}
+   <div class="story"><video id="reel" src="img/reel.mp4" poster="img/reel-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Fish Species Collection reel"></video>
+    <div class="prog"><i id="reelProg"></i></div>
+    <div class="sh"><img src="img/avatar.jpg" alt=""><b>mangojack_au</b><span>Sponsored</span></div>
+    <button class="sound" id="reelSound" type="button" aria-pressed="false">Sound on ♪</button>
+    <span class="up">Shop now</span></div>
+   <div class="homebar"><i></i></div></div></div>
+  <div>
+   <div class="when"><b>Stories and Reels</b><span>9:16 video, 12 seconds, with music</span></div>
+   <div class="tags"><span class="tag">Instagram Stories</span><span class="tag">Reels</span><span class="tag o">Fish Species Collection</span><span class="tag o">CTA: Shop now</span></div>
+   <div class="dls"><h4>Download</h4>
+    <div class="dlrow"><a class="dlbtn solid" href="dl/Mango-Jack-Fish-Species-Reel-9x16.mp4" data-file="Mango-Jack-Fish-Species-Reel-9x16.mp4" download>${DLI} Reel video (.mp4, 5.9 MB)</a></div>
+    <div class="dlmeta">MP4, 1080 × 1920 (9:16), H.264 with AAC audio, 12 seconds.</div></div>
+   ${fields(STORY)}
+  </div></article>`;
+// carousels
+document.querySelectorAll('.car').forEach(c=>{
+  const tr=c.querySelector('.track'),imgs=[...tr.children],cnt=c.querySelector('.count'),pv=c.querySelector('.prev'),nx=c.querySelector('.next'),dots=[...c.closest('.feedscroll').querySelectorAll('.dots i')];
+  const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+  let tm;const show=()=>{cnt.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>cnt.style.opacity=0,2500)};show();
+  const upd=()=>{const i=idx();show();cnt.textContent=`${i+1}/${imgs.length}`;pv.disabled=i===0;nx.disabled=i===imgs.length-1;dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
+  const go=d=>tr.scrollTo({left:(idx()+d)*tr.clientWidth,behavior:'smooth'});
+  pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+});
+// placement switch and story view
+document.querySelectorAll('#ads .ad,#ads2 .ad').forEach(ad=>{
+  const a=ADS.find(x=>x.id===ad.id); ad.dataset.fmt='45';
+  const imgs=[...ad.querySelectorAll('.track img')];
+  const sv=ad.querySelector('.sview'),si=sv.querySelector('.simg'),segs=[...sv.querySelectorAll('.segs i')],pv=sv.querySelector('.prev'),nx=sv.querySelector('.next');
+  let k=0;const sset=i=>{k=Math.max(0,Math.min(a.imgs.length-1,i));si.src=fimg(a,k+1,'9x16');si.alt=`${a.name} story card ${k+1}`;segs.forEach((g,j)=>g.classList.toggle('on',j<=k));pv.disabled=k===0;nx.disabled=k===a.imgs.length-1};
+  pv.addEventListener('click',()=>sset(k-1));nx.addEventListener('click',()=>sset(k+1));
+  ad.querySelectorAll('.plc button').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.fmt;ad.dataset.fmt=f;
+    ad.querySelectorAll('.plc button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    if(f==='9x16')sset(0);else imgs.forEach((im,i)=>im.src=fimg(a,i+1,f));}));
+});
+// reel
+{const v=document.getElementById('reel'),pb=document.getElementById('reelProg'),sb=document.getElementById('reelSound');
+ if(v){v.addEventListener('timeupdate',()=>{if(v.duration)pb.style.width=(v.currentTime/v.duration*100)+'%'});
+  sb.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}sb.textContent=v.muted?'Sound on ♪':'Sound off';sb.setAttribute('aria-pressed',String(!v.muted))});}}
+// zip downloads, built in the browser (stored, no compression)
+{const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+ const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+ const zip=files=>{const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  files.forEach(f=>{const nm=enc.encode(f.name),c=crc(f.data),sz=f.data.length;
+   const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(8,0,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
+   parts.push(new Uint8Array(h.buffer),nm,f.data);
+   const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(14,0x21,true);d.setUint32(16,c,true);d.setUint32(20,sz,true);d.setUint32(24,sz,true);d.setUint16(28,nm.length,true);d.setUint32(42,off,true);
+   cen.push(new Uint8Array(d.buffer),nm);off+=30+nm.length+sz});
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'})};
+ const F=['45','1x1','9x16'],fn=(n,k,f)=>`Mango-Jack-Carousel-${n}-0${k}${f==='45'?'':'-'+f}.jpg`;
+ const SETS={},NAMES={};
+ ADS.forEach(a=>{const n=a.n;F.forEach(f=>{SETS[`${n}:${f}`]=a.imgs.map((_,j)=>fn(n,j+1,f));NAMES[`${n}:${f}`]=`Mango-Jack-Carousel-${n}-${f==='45'?'4x5':f}.zip`});
+  SETS[`${n}:all`]=F.flatMap(f=>SETS[`${n}:${f}`]);NAMES[`${n}:all`]=`Mango-Jack-Carousel-${n}-all-sizes.zip`});
+ SETS.all=[...ADS.flatMap(a=>SETS[`${a.n}:all`]),'Mango-Jack-Fish-Species-Reel-9x16.mp4'];NAMES.all='Mango-Jack-Paid-Social-All.zip';
+ const SITE=["index.html", "img/avatar.jpg", "img/c1-01-1x1.jpg", "img/c1-01-9x16.jpg", "img/c1-01.jpg", "img/c1-02-1x1.jpg", "img/c1-02-9x16.jpg", "img/c1-02.jpg", "img/c1-03-1x1.jpg", "img/c1-03-9x16.jpg", "img/c1-03.jpg", "img/c1-04-1x1.jpg", "img/c1-04-9x16.jpg", "img/c1-04.jpg", "img/c2-01-1x1.jpg", "img/c2-01-9x16.jpg", "img/c2-01.jpg", "img/c2-02-1x1.jpg", "img/c2-02-9x16.jpg", "img/c2-02.jpg", "img/c2-03-1x1.jpg", "img/c2-03-9x16.jpg", "img/c2-03.jpg", "img/c2-04-1x1.jpg", "img/c2-04-9x16.jpg", "img/c2-04.jpg", "img/c3-01-1x1.jpg", "img/c3-01-9x16.jpg", "img/c3-01.jpg", "img/c3-02-1x1.jpg", "img/c3-02-9x16.jpg", "img/c3-02.jpg", "img/c3-03-1x1.jpg", "img/c3-03-9x16.jpg", "img/c3-03.jpg", "img/c3-04-1x1.jpg", "img/c3-04-9x16.jpg", "img/c3-04.jpg", "img/c4-01-1x1.jpg", "img/c4-01-9x16.jpg", "img/c4-01.jpg", "img/c4-02-1x1.jpg", "img/c4-02-9x16.jpg", "img/c4-02.jpg", "img/c4-03-1x1.jpg", "img/c4-03-9x16.jpg", "img/c4-03.jpg", "img/c4-04-1x1.jpg", "img/c4-04-9x16.jpg", "img/c4-04.jpg", "img/c4-05-1x1.jpg", "img/c4-05-9x16.jpg", "img/c4-05.jpg", "img/c5-01-1x1.jpg", "img/c5-01-9x16.jpg", "img/c5-01.jpg", "img/c5-02-1x1.jpg", "img/c5-02-9x16.jpg", "img/c5-02.jpg", "img/c5-03-1x1.jpg", "img/c5-03-9x16.jpg", "img/c5-03.jpg", "img/c5-04-1x1.jpg", "img/c5-04-9x16.jpg", "img/c5-04.jpg", "img/c5-05-1x1.jpg", "img/c5-05-9x16.jpg", "img/c5-05.jpg", "img/c5-06-1x1.jpg", "img/c5-06-9x16.jpg", "img/c5-06.jpg", "img/c5-07-1x1.jpg", "img/c5-07-9x16.jpg", "img/c5-07.jpg", "img/c6-01-1x1.jpg", "img/c6-01-9x16.jpg", "img/c6-01.jpg", "img/c6-02-1x1.jpg", "img/c6-02-9x16.jpg", "img/c6-02.jpg", "img/c6-03-1x1.jpg", "img/c6-03-9x16.jpg", "img/c6-03.jpg", "img/c6-04-1x1.jpg", "img/c6-04-9x16.jpg", "img/c6-04.jpg", "img/c6-05-1x1.jpg", "img/c6-05-9x16.jpg", "img/c6-05.jpg", "img/c6-06-1x1.jpg", "img/c6-06-9x16.jpg", "img/c6-06.jpg", "img/c6-07-1x1.jpg", "img/c6-07-9x16.jpg", "img/c6-07.jpg", "img/ivy-white.png", "img/reel-poster.jpg", "img/reel.mp4", "dl/Mango-Jack-Carousel-1-01-1x1.jpg", "dl/Mango-Jack-Carousel-1-01-9x16.jpg", "dl/Mango-Jack-Carousel-1-01.jpg", "dl/Mango-Jack-Carousel-1-02-1x1.jpg", "dl/Mango-Jack-Carousel-1-02-9x16.jpg", "dl/Mango-Jack-Carousel-1-02.jpg", "dl/Mango-Jack-Carousel-1-03-1x1.jpg", "dl/Mango-Jack-Carousel-1-03-9x16.jpg", "dl/Mango-Jack-Carousel-1-03.jpg", "dl/Mango-Jack-Carousel-1-04-1x1.jpg", "dl/Mango-Jack-Carousel-1-04-9x16.jpg", "dl/Mango-Jack-Carousel-1-04.jpg", "dl/Mango-Jack-Carousel-2-01-1x1.jpg", "dl/Mango-Jack-Carousel-2-01-9x16.jpg", "dl/Mango-Jack-Carousel-2-01.jpg", "dl/Mango-Jack-Carousel-2-02-1x1.jpg", "dl/Mango-Jack-Carousel-2-02-9x16.jpg", "dl/Mango-Jack-Carousel-2-02.jpg", "dl/Mango-Jack-Carousel-2-03-1x1.jpg", "dl/Mango-Jack-Carousel-2-03-9x16.jpg", "dl/Mango-Jack-Carousel-2-03.jpg", "dl/Mango-Jack-Carousel-2-04-1x1.jpg", "dl/Mango-Jack-Carousel-2-04-9x16.jpg", "dl/Mango-Jack-Carousel-2-04.jpg", "dl/Mango-Jack-Carousel-3-01-1x1.jpg", "dl/Mango-Jack-Carousel-3-01-9x16.jpg", "dl/Mango-Jack-Carousel-3-01.jpg", "dl/Mango-Jack-Carousel-3-02-1x1.jpg", "dl/Mango-Jack-Carousel-3-02-9x16.jpg", "dl/Mango-Jack-Carousel-3-02.jpg", "dl/Mango-Jack-Carousel-3-03-1x1.jpg", "dl/Mango-Jack-Carousel-3-03-9x16.jpg", "dl/Mango-Jack-Carousel-3-03.jpg", "dl/Mango-Jack-Carousel-3-04-1x1.jpg", "dl/Mango-Jack-Carousel-3-04-9x16.jpg", "dl/Mango-Jack-Carousel-3-04.jpg", "dl/Mango-Jack-Carousel-4-01-1x1.jpg", "dl/Mango-Jack-Carousel-4-01-9x16.jpg", "dl/Mango-Jack-Carousel-4-01.jpg", "dl/Mango-Jack-Carousel-4-02-1x1.jpg", "dl/Mango-Jack-Carousel-4-02-9x16.jpg", "dl/Mango-Jack-Carousel-4-02.jpg", "dl/Mango-Jack-Carousel-4-03-1x1.jpg", "dl/Mango-Jack-Carousel-4-03-9x16.jpg", "dl/Mango-Jack-Carousel-4-03.jpg", "dl/Mango-Jack-Carousel-4-04-1x1.jpg", "dl/Mango-Jack-Carousel-4-04-9x16.jpg", "dl/Mango-Jack-Carousel-4-04.jpg", "dl/Mango-Jack-Carousel-4-05-1x1.jpg", "dl/Mango-Jack-Carousel-4-05-9x16.jpg", "dl/Mango-Jack-Carousel-4-05.jpg", "dl/Mango-Jack-Carousel-5-01-1x1.jpg", "dl/Mango-Jack-Carousel-5-01-9x16.jpg", "dl/Mango-Jack-Carousel-5-01.jpg", "dl/Mango-Jack-Carousel-5-02-1x1.jpg", "dl/Mango-Jack-Carousel-5-02-9x16.jpg", "dl/Mango-Jack-Carousel-5-02.jpg", "dl/Mango-Jack-Carousel-5-03-1x1.jpg", "dl/Mango-Jack-Carousel-5-03-9x16.jpg", "dl/Mango-Jack-Carousel-5-03.jpg", "dl/Mango-Jack-Carousel-5-04-1x1.jpg", "dl/Mango-Jack-Carousel-5-04-9x16.jpg", "dl/Mango-Jack-Carousel-5-04.jpg", "dl/Mango-Jack-Carousel-5-05-1x1.jpg", "dl/Mango-Jack-Carousel-5-05-9x16.jpg", "dl/Mango-Jack-Carousel-5-05.jpg", "dl/Mango-Jack-Carousel-5-06-1x1.jpg", "dl/Mango-Jack-Carousel-5-06-9x16.jpg", "dl/Mango-Jack-Carousel-5-06.jpg", "dl/Mango-Jack-Carousel-5-07-1x1.jpg", "dl/Mango-Jack-Carousel-5-07-9x16.jpg", "dl/Mango-Jack-Carousel-5-07.jpg", "dl/Mango-Jack-Carousel-6-01-1x1.jpg", "dl/Mango-Jack-Carousel-6-01-9x16.jpg", "dl/Mango-Jack-Carousel-6-01.jpg", "dl/Mango-Jack-Carousel-6-02-1x1.jpg", "dl/Mango-Jack-Carousel-6-02-9x16.jpg", "dl/Mango-Jack-Carousel-6-02.jpg", "dl/Mango-Jack-Carousel-6-03-1x1.jpg", "dl/Mango-Jack-Carousel-6-03-9x16.jpg", "dl/Mango-Jack-Carousel-6-03.jpg", "dl/Mango-Jack-Carousel-6-04-1x1.jpg", "dl/Mango-Jack-Carousel-6-04-9x16.jpg", "dl/Mango-Jack-Carousel-6-04.jpg", "dl/Mango-Jack-Carousel-6-05-1x1.jpg", "dl/Mango-Jack-Carousel-6-05-9x16.jpg", "dl/Mango-Jack-Carousel-6-05.jpg", "dl/Mango-Jack-Carousel-6-06-1x1.jpg", "dl/Mango-Jack-Carousel-6-06-9x16.jpg", "dl/Mango-Jack-Carousel-6-06.jpg", "dl/Mango-Jack-Carousel-6-07-1x1.jpg", "dl/Mango-Jack-Carousel-6-07-9x16.jpg", "dl/Mango-Jack-Carousel-6-07.jpg", "dl/Mango-Jack-Fish-Species-Reel-9x16.mp4"];
+ let DL=null;(async()=>{try{DL=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DL=null}})();
+ const hand=(blob,name)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+ const say=(b,t)=>{const keep=b.dataset.lbl||(b.dataset.lbl=b.innerHTML);b.lastChild.textContent=' '+t;clearTimeout(b._t);b._t=setTimeout(()=>{b.innerHTML=keep},3500)};
+ const offer=async(b,name,getBlob)=>{if(b.dataset.busy)return;b.dataset.busy=1;const keep=b.dataset.lbl||(b.dataset.lbl=b.innerHTML);
+  try{const blob=await getBlob();
+   if(DL){try{await DL.save({filename:name,data:blob})}catch(err){const c=err&&err.code;
+     if(c==='declined'){}else if(c==='rate_limited')say(b,'Try again in a moment');else if(c==='host_unavailable')say(b,'Open in a browser to save');else say(b,'Download unavailable here')}}
+   else hand(blob,name)}
+  catch(err){say(b,'Try again')}
+  delete b.dataset.busy};
+ const getFile=n=>fetch('dl/'+n).then(r=>{if(!r.ok)throw 0;return r.blob()});
+ document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-zip]');
+  if(z){const k=z.dataset.zip;if(z.dataset.busy)return;if(!z.dataset.lbl)z.dataset.lbl=z.innerHTML;z.lastChild.textContent=' Preparing...';
+   if(k==='site'){offer(z,'mango-jack-paid-social.zip',async()=>{const files=await Promise.all(SITE.map(async p=>{const r=await fetch(p);if(!r.ok)throw 0;return{name:'mango-jack-paid-social/'+p,data:new Uint8Array(await r.arrayBuffer())}}));z.innerHTML=z.dataset.lbl;return zip(files)});return}
+   offer(z,NAMES[k],async()=>{const files=await Promise.all(SETS[k].map(async n=>({name:n,data:new Uint8Array(await (await getFile(n)).arrayBuffer())})));z.innerHTML=z.dataset.lbl;return zip(files)});return}
+  const f=e.target.closest('a[data-file]');
+  if(f){e.preventDefault();offer(f,f.dataset.file,()=>getFile(f.dataset.file))}});}
+// copy fields
+const orig=(id,k)=>ALL.find(a=>a.id===id)[k];
+const refresh=id=>{
+  const a=ALL.find(x=>x.id===id),s=S(id),cap=s.cap??a.cap;
+  const live=document.querySelector(`[data-live="${id}"]`);
+  if(live){const cut=cap.length>110?cap.slice(0,110).replace(/\s+\S*$/,''):cap;live.innerHTML=esc(cut)+(cut.length<cap.length?' <span class="m">... more</span>':'')}
+  ['cap','head','head2'].forEach(k=>{const e=document.querySelector(`[data-ed="${id}-${k}"]`);if(e)e.textContent=(s[k]!=null&&s[k]!==a[k])?'Edited':''});
+  const c=document.querySelector(`[data-cnt="${id}"]`);if(c)c.textContent=cap.length+' characters';
+};
+const tally=()=>{const ok=ALL.filter(a=>S(a.id).ok).length;document.getElementById('tOk').textContent=ok;document.getElementById('tPend').textContent=ALL.length-ok};
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.id){S(t.dataset.id)[t.dataset.k]=t.value;save();refresh(t.dataset.id)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ok){S(t.dataset.ok).ok=t.checked;t.closest('.approve').classList.toggle('on',t.checked);save();tally()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(!b)return;const id=b.dataset.reset,k=b.dataset.k;delete S(id)[k];save();
+  const ta=document.querySelector(`textarea[data-id="${id}"][data-k="${k}"]`);if(ta)ta.value=orig(id,k);refresh(id)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+  const ta=document.querySelector(`textarea[data-id="${b.dataset.copy}"][data-k="${b.dataset.k}"]`);if(!ta)return;
+  let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(err){try{ta.select();ok=document.execCommand('copy')}catch(e2){}}
+  b.textContent=ok?'Copied':'Select and copy';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='Copy',1800)});
+ALL.forEach(a=>refresh(a.id));tally();
+// summary
+const dlg=document.getElementById('dlg'),dt=document.getElementById('dlgText'),msg=document.getElementById('dlgMsg');
+document.getElementById('sumBtn').addEventListener('click',()=>{
+  dt.value='Mango Jack paid social review\n\n'+ALL.map(a=>{const s=S(a.id),lines=[`${a.name}: ${s.ok?'Approved':'Not yet approved'}`];
+    if(s.cap!=null&&s.cap!==a.cap)lines.push('New caption: '+s.cap);
+    if(s.head!=null&&s.head!==a.head)lines.push('New headline: '+s.head);
+    if(s.head2!=null&&s.head2!==a.head2)lines.push('New additional headline: '+s.head2);
+    if(s.note)lines.push('Comments: '+s.note);return lines.join('\n')}).join('\n\n');
+  msg.textContent='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+document.getElementById('dlgClose').addEventListener('click',()=>dlg.close());
+document.getElementById('dlgCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(dt.value);msg.textContent='Copied'}catch(e){dt.select();msg.textContent='Select all and copy'}});
+}
+</script>
+</body>
+</html>
