@@ -153,6 +153,36 @@ h2{font-size:clamp(26px,3.4vw,36px)}
 .approve input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .approve .lbl{font-weight:800;font-size:15px}
 .approve.on .lbl{color:var(--ok)}
+.savebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;max-width:640px;margin:4px 0 14px}
+.savebar .sv{font-size:13px;color:var(--soft)}
+.savebar .sv.dirty{color:#9A5B00;font-weight:700}
+.savebar .sv.done{color:var(--ok);font-weight:700}
+.savebar .sv.err{color:#B3261E;font-weight:700}
+.savebar .sv .undo{border:0;background:none;color:var(--ivy);text-decoration:underline;font-weight:700;cursor:pointer;padding:0;font-size:13px}
+.savebar .who{margin-left:auto;font-size:12px;color:var(--soft)}
+.savebar .who button{border:0;background:none;color:var(--ivy);text-decoration:underline;cursor:pointer;font-size:12px;padding:0}
+.btn:disabled{opacity:.45;cursor:default}
+.hist{max-width:640px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:8px}
+.hist summary{cursor:pointer;padding:12px 16px;font-weight:800;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary::after{content:"+";font-size:18px;color:var(--soft)}
+.hist[open] summary::after{content:"\2212"}
+.hist ol{list-style:none;margin:0;padding:0 16px 8px}
+.hist li{border-top:1px solid var(--line);padding:11px 0;font-size:13px}
+.hist .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hist .hd b{font-size:14px}
+.hist .hd .t{color:var(--soft)}
+.hist .hd .cur{font-size:11px;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:2px 8px}
+.hist .hd button{margin-left:auto;border:1px solid var(--line);background:none;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--ivy);cursor:pointer}
+.hist .ch{color:var(--soft);margin-top:3px}
+.hist .vals{margin-top:6px;padding:8px 10px;background:var(--bg);border-radius:8px;color:var(--ink);white-space:pre-wrap;line-height:1.5}
+.hist .vals em{font-style:normal;font-weight:700;color:var(--soft)}
+.hist .empty{padding:0 16px 14px;font-size:13px;color:var(--soft);margin:0}
+#nameDlg{max-width:420px}
+#nameDlg label{display:block;font-weight:800;font-size:13px;margin:0 0 6px}
+#nameDlg input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font-size:16px}
+#nameDlg input:focus{border-color:var(--ivy);outline:none;box-shadow:0 0 0 3px rgba(35,15,140,.18)}
+#nameDlg .err{color:#B3261E;font-size:13px;font-weight:700;min-height:18px;margin-top:6px}
 dialog{border:0;border-radius:18px;padding:0;max-width:680px;width:calc(100% - 32px)}
 dialog::backdrop{background:rgba(10,8,30,.55)}
 dialog .in{padding:24px}
@@ -197,8 +227,8 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:13px;border-top:1px solid
     <p>Six paid Instagram carousels: three looks pairing a tee, cord short and cap, plus three category carousels for headwear, cord shorts and the fish species tees. There is also a 9:16 Stories and Reels video for the Fish Species Collection. Each ad is shown the way it will appear in the feed, with the copy beside it.</p>
     <div class="howto">
       <div><b>Swipe the ads</b>Use the arrows or swipe inside each phone to move through the carousel, the same way it works on Instagram.</div>
-      <div><b>Edit the copy</b>Click into the caption or headline and type. Your wording replaces ours, and you can reset to the original at any time.</div>
-      <div><b>Approve or comment</b>Tick Approved under each ad, or leave a note for anything you'd like changed, then copy the summary to us. Every card can be previewed and downloaded in 4:5, 1:1 and 9:16, and the video at full size.</div>
+      <div><b>Edit the copy</b>Click into the caption or headline and type. Your wording replaces ours once you save, and you can reset to the original or restore any earlier version.</div>
+      <div><b>Approve, comment and save</b>Tick Approved or leave a note, then press Save changes under the post. You'll be asked for your first name, and every save is kept in that post's version history so the team can see who changed what. Every card can be previewed and downloaded in 4:5, 1:1 and 9:16, and the video at full size.</div>
     </div>
     <div class="tally">
       <span class="pill ok"><i></i><span id="tOk">0</span> approved</span>
@@ -230,9 +260,17 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:13px;border-top:1px solid
 
 <footer><div class="wrap">Prepared by IVY for Mango Jack. Creative uses the launch collection campaign photography and flatlays. Draft for review, not yet live. Updated Monday 30 November 2026, 3:05 pm AEST.</div></footer>
 
+<dialog id="nameDlg"><form class="in" id="nameForm" novalidate>
+  <h3>Who's saving this?</h3>
+  <p>Your first name is saved with each version so the team can see who made each change.</p>
+  <label for="nameIn">First name</label>
+  <input id="nameIn" name="first" autocomplete="given-name" maxlength="40" required>
+  <div class="err" id="nameErr" aria-live="polite"></div>
+  <div class="row"><button class="btn ghost" id="nameCancel" type="button">Cancel</button><button class="btn" type="submit">Save</button></div>
+</form></dialog>
 <dialog id="dlg"><div class="in">
   <h3>Review summary</h3>
-  <p>Copy this and paste it into an email to the IVY team. It lists every approval, note and copy change.</p>
+  <p>Copy this and paste it into an email to the IVY team. It lists every saved approval, note and copy change, and who saved it last.</p>
   <textarea id="dlgText" readonly></textarea>
   <div class="row"><span class="msg" id="dlgMsg" aria-live="polite"></span><button class="btn ghost" id="dlgClose" type="button">Close</button><button class="btn" id="dlgCopy" type="button">Copy to clipboard</button></div>
 </div></dialog>
@@ -279,6 +317,13 @@ const DLI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const ALL=[...ADS,STORY];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={};try{st=JSON.parse(localStorage.getItem('mj-paid-review')||'{}')}catch(e){st={}}
+// st = this browser's unsaved drafts; SAVED = shared saved state from the server
+const SAVED={},HIST={};let ONLINE=false;
+const KEYS=['cap','head','head2','note','ok'];
+const base=(id,k)=>{const sv=SAVED[id];if(sv&&sv[k]!=null)return sv[k];const a=ALL.find(x=>x.id===id);return k==='ok'?false:k==='note'?'':a[k]};
+const val=(id,k)=>{const d=st[id];return d&&d[k]!=null?d[k]:base(id,k)};
+const isDirty=id=>{const d=st[id];return !!d&&KEYS.some(k=>d[k]!=null&&d[k]!==base(id,k))};
+let ME='';try{ME=localStorage.getItem('mj-reviewer')||''}catch(e){}
 const save=()=>{try{localStorage.setItem('mj-paid-review',JSON.stringify(st))}catch(e){}};
 const S=id=>st[id]||(st[id]={});
 const sbar='<div class="sbar"><span>9:41</span><span class="ic"><i style="width:15px;height:9px"></i><i style="width:13px;height:9px;border-radius:50%"></i><i style="width:22px;height:10px;border-radius:3px"></i></span></div>';
@@ -286,15 +331,17 @@ const ico={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-widt
  com:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2c2.5 1.5 4 4.2 4 7.2zM20.5 11.5 21 20l-4.4-2.4"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg>',
  bm:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>'};
-const fields=a=>{const s=S(a.id);return `
-  <div class="block"><h4>Caption</h4><textarea class="ta" data-id="${a.id}" data-k="cap" aria-label="Caption for ${esc(a.name)}">${esc(s.cap??a.cap)}</textarea>
+const fields=a=>{return `
+  <div class="block"><h4>Caption</h4><textarea class="ta" data-id="${a.id}" data-k="cap" aria-label="Caption for ${esc(a.name)}">${esc(val(a.id,'cap'))}</textarea>
    <div class="meta"><span class="ed" data-ed="${a.id}-cap"></span><button type="button" data-reset="${a.id}" data-k="cap">Reset to original</button><span class="cnt" data-cnt="${a.id}"></span><button type="button" class="cp" data-copy="${a.id}" data-k="cap">Copy</button></div></div>
-  <div class="block"><h4>Headline</h4><textarea class="ta one" data-id="${a.id}" data-k="head" aria-label="Headline for ${esc(a.name)}">${esc(s.head??a.head)}</textarea>
+  <div class="block"><h4>Headline</h4><textarea class="ta one" data-id="${a.id}" data-k="head" aria-label="Headline for ${esc(a.name)}">${esc(val(a.id,'head'))}</textarea>
    <div class="meta"><span class="ed" data-ed="${a.id}-head"></span><button type="button" data-reset="${a.id}" data-k="head">Reset to original</button><button type="button" class="cp" data-copy="${a.id}" data-k="head">Copy</button></div></div>
-  <div class="block"><h4>Additional headline</h4><textarea class="ta one" data-id="${a.id}" data-k="head2" aria-label="Additional headline for ${esc(a.name)}">${esc(s.head2??a.head2)}</textarea>
+  <div class="block"><h4>Additional headline</h4><textarea class="ta one" data-id="${a.id}" data-k="head2" aria-label="Additional headline for ${esc(a.name)}">${esc(val(a.id,'head2'))}</textarea>
    <div class="meta"><span class="ed" data-ed="${a.id}-head2"></span><button type="button" data-reset="${a.id}" data-k="head2">Reset to original</button><button type="button" class="cp" data-copy="${a.id}" data-k="head2">Copy</button></div></div>
-  <label class="approve${s.ok?' on':''}"><input type="checkbox" data-ok="${a.id}"${s.ok?' checked':''}><span class="lbl">Approved</span></label>
-  <div class="block"><h4>Comments or changes</h4><textarea class="ta note" data-id="${a.id}" data-k="note" placeholder="Anything you'd like changed on this ad" aria-label="Comments for ${esc(a.name)}">${esc(s.note||'')}</textarea></div>`};
+  <label class="approve${val(a.id,'ok')?' on':''}"><input type="checkbox" data-ok="${a.id}"${val(a.id,'ok')?' checked':''}><span class="lbl">Approved</span></label>
+  <div class="block"><h4>Comments or changes</h4><textarea class="ta note" data-id="${a.id}" data-k="note" placeholder="Anything you'd like changed on this ad" aria-label="Comments for ${esc(a.name)}">${esc(val(a.id,'note'))}</textarea></div>
+  <div class="savebar"><button class="btn" type="button" data-save="${a.id}" disabled>Save changes</button><span class="sv" data-sv="${a.id}" aria-live="polite">No unsaved changes</span><span class="who" data-who></span></div>
+  <details class="hist" data-hist="${a.id}"><summary>Version history</summary><div data-histbody="${a.id}"><p class="empty">Loading…</p></div></details>`};
 const tpl=(a,n)=>`
  <article class="ad" id="${a.id}">
   <div class="phone"><div class="screen">${sbar}
@@ -411,26 +458,76 @@ document.querySelectorAll('#ads .ad,#ads2 .ad').forEach(ad=>{
 // copy fields
 const orig=(id,k)=>ALL.find(a=>a.id===id)[k];
 const refresh=id=>{
-  const a=ALL.find(x=>x.id===id),s=S(id),cap=s.cap??a.cap;
+  const a=ALL.find(x=>x.id===id),cap=val(id,'cap');
   const live=document.querySelector(`[data-live="${id}"]`);
   if(live){const cut=cap.length>110?cap.slice(0,110).replace(/\s+\S*$/,''):cap;live.innerHTML=esc(cut)+(cut.length<cap.length?' <span class="m">... more</span>':'')}
-  ['cap','head','head2'].forEach(k=>{const e=document.querySelector(`[data-ed="${id}-${k}"]`);if(e)e.textContent=(s[k]!=null&&s[k]!==a[k])?'Edited':''});
+  ['cap','head','head2'].forEach(k=>{const e=document.querySelector(`[data-ed="${id}-${k}"]`);if(e)e.textContent=(st[id]&&st[id][k]!=null&&st[id][k]!==base(id,k))?'Unsaved edit':(val(id,k)!==a[k]?'Edited':'')});
   const c=document.querySelector(`[data-cnt="${id}"]`);if(c)c.textContent=cap.length+' characters';
+  saveState(id);
 };
-const tally=()=>{const ok=ALL.filter(a=>S(a.id).ok).length;document.getElementById('tOk').textContent=ok;document.getElementById('tPend').textContent=ALL.length-ok};
+const tally=()=>{const ok=ALL.filter(a=>SAVED[a.id]&&SAVED[a.id].ok).length;document.getElementById('tOk').textContent=ok;document.getElementById('tPend').textContent=ALL.length-ok};
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.id){S(t.dataset.id)[t.dataset.k]=t.value;save();refresh(t.dataset.id)}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ok){S(t.dataset.ok).ok=t.checked;t.closest('.approve').classList.toggle('on',t.checked);save();tally()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(!b)return;const id=b.dataset.reset,k=b.dataset.k;delete S(id)[k];save();
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ok){S(t.dataset.ok).ok=t.checked;t.closest('.approve').classList.toggle('on',t.checked);save();refresh(t.dataset.ok)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(!b)return;const id=b.dataset.reset,k=b.dataset.k;S(id)[k]=orig(id,k);save();
   const ta=document.querySelector(`textarea[data-id="${id}"][data-k="${k}"]`);if(ta)ta.value=orig(id,k);refresh(id)});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
   const ta=document.querySelector(`textarea[data-id="${b.dataset.copy}"][data-k="${b.dataset.k}"]`);if(!ta)return;
   let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(err){try{ta.select();ok=document.execCommand('copy')}catch(e2){}}
   b.textContent=ok?'Copied':'Select and copy';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='Copy',1800)});
 ALL.forEach(a=>refresh(a.id));tally();
+// saving and version history
+const when=iso=>new Date(iso).toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const LBL={cap:'caption',head:'headline',head2:'additional headline',note:'comments',ok:'approval'};
+function saveState(id){const b=document.querySelector(`[data-save="${id}"]`),m=document.querySelector(`[data-sv="${id}"]`);if(!b||!m||b.dataset.busy)return;
+  const d=isDirty(id);b.disabled=!d;if(m.classList.contains('done')&&!d)return;m.className='sv'+(d?' dirty':'');m.textContent=d?'Unsaved changes':'No unsaved changes'}
+const whoLine=()=>document.querySelectorAll('[data-who]').forEach(e=>{e.innerHTML=ME?`Saving as <b>${esc(ME)}</b> · <button type="button" data-rename>Not ${esc(ME)}?</button>`:''});
+const renderHist=id=>{const box=document.querySelector(`[data-histbody="${id}"]`),sm=document.querySelector(`[data-hist="${id}"] summary`);if(!box)return;
+  const vs=HIST[id]||[];sm.textContent=`Version history${vs.length?` (${vs.length})`:''}`;
+  if(!ONLINE){box.innerHTML='<p class="empty">Version history is available on the live site.</p>';return}
+  if(!vs.length){box.innerHTML='<p class="empty">No saved versions yet. The first save will appear here.</p>';return}
+  box.innerHTML='<ol>'+vs.slice().reverse().map((v,i)=>{const f=v.fields||{};
+    const c=v.changed||[],tx=c.filter(k=>k!=='ok').map(k=>LBL[k]),parts=[];
+    if(tx.length)parts.push('Edited '+tx.join(', '));if(c.includes('ok'))parts.push(f.ok?'Approved':'Approval removed');
+    const ch=(v.undo?`Undid version ${v.undo}`+(parts.length?': ':''):'')+(parts.length?parts.join(' · '):(v.undo?'':'Saved with no changes'));
+    const vals=['cap','head','head2','note'].filter(k=>f[k]!=null&&f[k]!==''&&(k==='note'||c.includes(k)||f[k]!==orig(id,k))).map(k=>`<em>${k==='cap'?'Caption':k==='head'?'Headline':k==='head2'?'Additional headline':'Comments'}:</em> ${esc(f[k])}`).join('\n');
+    return `<li><div class="hd"><b>${esc(v.name)}</b><span class="t">Version ${v.n} · ${esc(when(v.at))}</span>${i===0?`<span class="cur">Current</span><button type="button" data-undo="${id}">Undo this save</button>`:`<button type="button" data-restore="${id}" data-n="${v.n}">Restore</button>`}</div><div class="ch">${esc(ch)}${!c.includes('ok')&&f.ok?' · Approved':''}</div>${vals?`<div class="vals">${vals}</div>`:''}</li>`}).join('')+'</ol>'};
+const fillFields=id=>{['cap','head','head2','note'].forEach(k=>{const ta=document.querySelector(`textarea[data-id="${id}"][data-k="${k}"]`);if(ta&&document.activeElement!==ta)ta.value=val(id,k)});
+  const cb=document.querySelector(`[data-ok="${id}"]`);if(cb){cb.checked=!!val(id,'ok');cb.closest('.approve').classList.toggle('on',cb.checked)}refresh(id)};
+const pruneDraft=id=>{const d=st[id];if(!d)return;KEYS.forEach(k=>{if(d[k]!=null&&d[k]===base(id,k))delete d[k]});if(!Object.keys(d).length)delete st[id]};
+const load=async()=>{try{const r=await fetch('/api/review',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();ONLINE=true;
+  ALL.forEach(a=>{const rec=j.ads&&j.ads[a.id];if(rec){SAVED[a.id]=rec.current;HIST[a.id]=rec.versions||[]}pruneDraft(a.id)});save()}catch(e){ONLINE=false}
+  ALL.forEach(a=>{fillFields(a.id);renderHist(a.id)});tally()};
+const nameDlg=document.getElementById('nameDlg'),nameIn=document.getElementById('nameIn'),nameErr=document.getElementById('nameErr');let pendingSave=null;
+const askName=then=>{pendingSave=then;nameIn.value=ME;nameErr.textContent='';if(nameDlg.showModal)nameDlg.showModal();else nameDlg.setAttribute('open','');setTimeout(()=>nameIn.focus(),30)};
+document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const v=nameIn.value.trim().replace(/\s+/g,' ');
+  if(!v){nameErr.textContent='Please add your first name to save changes.';nameIn.focus();return}
+  if(v.length>40){nameErr.textContent='Just your first name, please.';return}
+  ME=v;try{localStorage.setItem('mj-reviewer',ME)}catch(e){}whoLine();nameDlg.close();const f=pendingSave;pendingSave=null;if(f)f()});
+document.getElementById('nameCancel').addEventListener('click',()=>{pendingSave=null;nameDlg.close()});
+const doSave=async(id,undo)=>{const b=document.querySelector(`[data-save="${id}"]`),m=document.querySelector(`[data-sv="${id}"]`);
+  if(!ME){askName(()=>doSave(id,undo));return}
+  let fields={};if(undo){const vs=HIST[id]||[],prev=vs[vs.length-2];KEYS.forEach(k=>fields[k]=prev&&prev.fields[k]!=null?prev.fields[k]:(k==='ok'?false:k==='note'?'':orig(id,k)))}else KEYS.forEach(k=>fields[k]=val(id,k));
+  const changed=KEYS.filter(k=>fields[k]!==base(id,k));const undoN=undo?(HIST[id]||[]).at(-1).n:null;
+  b.dataset.busy=1;b.disabled=true;m.className='sv';m.textContent='Saving…';
+  try{const r=await fetch('/api/review',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,name:ME,fields,changed,undo:undoN})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'');
+    SAVED[id]=j.record.current;HIST[id]=j.record.versions;delete st[id];save();delete b.dataset.busy;
+    m.className='sv done';m.innerHTML=`${undoN?`Undid version ${undoN}`:'Saved'} by ${esc(ME)}, now version ${j.record.versions.at(-1).n} · <button type="button" class="undo" data-undo="${id}">Undo</button>`;fillFields(id);renderHist(id);tally()}
+  catch(err){delete b.dataset.busy;b.disabled=false;m.className='sv err';m.textContent=ONLINE?`Couldn't save${err.message?': '+err.message:''}. Try again.`:'Saving works on the live site only.'}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b){doSave(b.dataset.save);return}
+  const u=e.target.closest('[data-undo]');if(u){const id=u.dataset.undo;if(!(HIST[id]||[]).length)return;
+    if(isDirty(id)&&!confirm('Undo will also discard your unsaved edits on this post. Continue?'))return;delete st[id];save();doSave(id,true);return}
+  if(e.target.closest('[data-rename]')){askName(null);return}
+  const r=e.target.closest('[data-restore]');if(r){const id=r.dataset.restore,v=(HIST[id]||[]).find(x=>x.n==r.dataset.n);if(!v)return;
+    const d=S(id);KEYS.forEach(k=>{d[k]=v.fields[k]!=null?v.fields[k]:(k==='ok'?false:k==='note'?'':orig(id,k))});save();fillFields(id);
+    const m=document.querySelector(`[data-sv="${id}"]`);m.className='sv dirty';m.textContent=`Version ${v.n} loaded. Press Save changes to make it current.`;
+    document.getElementById(id).querySelector('.savebar').scrollIntoView({behavior:'smooth',block:'center'})}});
+window.addEventListener('beforeunload',e=>{if(ALL.some(a=>isDirty(a.id))){e.preventDefault();e.returnValue=''}});
+whoLine();load();
 // summary
 const dlg=document.getElementById('dlg'),dt=document.getElementById('dlgText'),msg=document.getElementById('dlgMsg');
 document.getElementById('sumBtn').addEventListener('click',()=>{
-  dt.value='Mango Jack paid social review\n\n'+ALL.map(a=>{const s=S(a.id),lines=[`${a.name}: ${s.ok?'Approved':'Not yet approved'}`];
+  dt.value='Mango Jack paid social review\n\n'+ALL.map(a=>{const s=SAVED[a.id]||{},v=(HIST[a.id]||[]).at(-1),lines=[`${a.name}: ${s.ok?'Approved':'Not yet approved'}${v?` (last saved by ${v.name}, ${when(v.at)})`:''}`];
     if(s.cap!=null&&s.cap!==a.cap)lines.push('New caption: '+s.cap);
     if(s.head!=null&&s.head!==a.head)lines.push('New headline: '+s.head);
     if(s.head2!=null&&s.head2!==a.head2)lines.push('New additional headline: '+s.head2);

@@ -1,0 +1,8 @@
+{
+  "name": "mango-jack-social-and-paid-ads",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0"
+  }
+}
